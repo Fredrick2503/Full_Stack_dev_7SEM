@@ -1,27 +1,94 @@
-# Client
+# Experiment 11 - Client (Angular Frontend)
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.16.
+## Aim
+Build an Angular 16 frontend application that consumes REST API from Experiment 11 Server.
 
-## Development server
+## Prerequisites
+- Node.js (v18+)
+- Angular CLI (`npm install -g @angular/cli`)
+- Experiment 11 Server running on port 5000
+- npm
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Setup Instructions
 
-## Code scaffolding
+### Step 1: Navigate to client directory
+```bash
+cd 11/client
+```
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+### Step 2: Install dependencies
+```bash
+npm install
+```
 
-## Build
+### Step 3: Configure API URL (if needed)
+Update `src/environments/environment.ts`:
+```typescript
+export const environment = {
+  production: false,
+  apiUrl: 'http://localhost:5000/api'
+};
+```
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+### Step 4: Start Backend Server (in separate terminal)
+```bash
+cd ../server
+node index.js
+```
 
-## Running unit tests
+### Step 5: Run Development Server
+```bash
+ng serve
+```
+Or using npm script:
+```bash
+npm start
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+### Step 6: Access Application
+Open browser and navigate to `http://localhost:4200/`
 
-## Running end-to-end tests
+## Build for Production
+```bash
+ng build
+```
+Output directory: `dist/client/`
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Run Unit Tests
+```bash
+ng test
+```
 
-## Further help
+## Project Structure
+```
+11/client/
+├── src/
+│   ├── app/
+│   │   ├── app.component.ts       # Root component
+│   │   ├── app.component.html     # Root template
+│   │   ├── app.component.css      # Root styles
+│   │   ├── app.module.ts          # Root module
+│   │   └── app-routing.module.ts  # Routing configuration
+│   ├── environments/
+│   │   ├── environment.ts         # Dev environment config
+│   │   └── environment.prod.ts    # Prod environment config
+│   ├── index.html                 # Main HTML file
+│   ├── main.ts                    # Application bootstrap
+│   └── styles.css                 # Global styles
+├── angular.json                   # Angular CLI config
+├── package.json
+├── tsconfig.json                  # TypeScript config
+└── node_modules/
+```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## Exam Notes
+- **Framework**: Angular 16.2.0
+- **Language**: TypeScript
+- **Port**: 4200 (default)
+- **Backend**: Connects to `11/server` on port 5000
+- **CORS**: Server configured to allow requests from localhost:4200
+- **Key commands**:
+  - `ng serve` - Start dev server
+  - `ng build` - Production build
+  - `ng test` - Run unit tests
+- **Full Stack**: Run both server and client for complete application

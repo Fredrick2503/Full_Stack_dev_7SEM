@@ -1,16 +1,81 @@
-# React + Vite
+# Experiment 10 - Login Application (React + Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Aim
+Build a Login/Signup authentication system using React 19 with Vite.
 
-Currently, two official plugins are available:
+## Prerequisites
+- Node.js (v18+)
+- npm
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Setup Instructions
 
-## React Compiler
+### Step 1: Navigate to project directory
+```bash
+cd exp10/login-app
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Step 2: Install dependencies
+```bash
+npm install
+```
 
-## Expanding the ESLint configuration
+### Step 3: Run Development Server
+```bash
+npm run dev
+```
+Server starts at `http://localhost:5173/`
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Step 4: Access Application
+Open browser and navigate to `http://localhost:5173/`
+
+Hot Module Replacement (HMR) enabled for instant updates.
+
+## Build for Production
+```bash
+npm run build
+```
+Output directory: `dist/`
+
+## Preview Production Build
+```bash
+npm run preview
+```
+
+## Run Linter
+```bash
+npm run lint
+```
+
+## Project Structure
+```
+exp10/login-app/
+├── src/
+│   ├── main.jsx           # Application entry point
+│   ├── App.jsx            # Root component with routing
+│   ├── App.css            # Global component styles
+│   ├── index.css          # Global styles
+│   └── components/
+│       ├── Login.jsx      # Login form component
+│       └── Signup.jsx     # Signup form component
+├── public/                # Static assets
+├── index.html             # Main HTML file
+├── vite.config.js         # Vite configuration
+├── eslint.config.js       # ESLint configuration
+├── package.json
+└── node_modules/
+```
+
+## Exam Notes
+- **Framework**: React 19.3.1
+- **Build Tool**: Vite 8.3.6
+- **Language**: JavaScript (JSX)
+- **Port**: 5173 (default Vite port)
+- **Features**: Login form, Signup form, form validation, conditional rendering
+- **Components**: Login, Signup (separate components)
+- **State Management**: useState for form handling
+- **Linting**: ESLint with React hooks and refresh rules
+- **Key commands**:
+  - `npm run dev` - Start dev server
+  - `npm run build` - Production build
+  - `npm run preview` - Preview production build
+  - `npm run lint` - Run ESLint
