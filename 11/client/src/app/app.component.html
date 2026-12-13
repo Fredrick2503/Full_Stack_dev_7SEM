@@ -1,0 +1,24 @@
+<h2>Task Manager</h2>
+
+<input type="text"
+       [(ngModel)]="task"
+       placeholder="Enter Task">
+
+<button (click)="addTask()">Add Task</button>
+
+<hr>
+
+<ul>
+  <li *ngFor="let t of tasks">
+
+    {{t.task}}
+
+    <input type="checkbox" [(ngModel)]="t.status">
+
+    <span *ngIf="t.status">Completed</span>
+    <span *ngIf="!t.status">Pending</span>
+
+    <button (click)="deleteTask(t._id)">Delete</button>
+
+  </li>
+</ul>
